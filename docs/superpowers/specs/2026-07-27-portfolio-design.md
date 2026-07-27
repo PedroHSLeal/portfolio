@@ -64,6 +64,15 @@ White base, raw black borders, hard offset shadows, saturated block colors, big 
 3. `bun install` per worktree; dev servers on ports 5173/5174/5175 for side-by-side comparison
 4. User picks a winner → merge that branch into `main`, prune other worktrees/branches
 
+## i18n (added 2026-07-27, second iteration)
+
+- **Languages:** English (default) and Portuguese (pt-BR).
+- **Library:** react-i18next + i18next + i18next-browser-languagedetector (localStorage-only detection — no browser sniffing, English stays default until the user switches).
+- **UI chrome strings** live in `src/i18n/en.json` / `pt.json`, consumed via `useTranslation()`/`t()`; keys are type-augmented from `en.json` (`src/i18n/i18next.d.ts`), so invalid keys are compile errors.
+- **Structured content** (profile, timeline, skill groups) lives in typed TS modules `src/data/content.en.ts` / `content.pt.ts` implementing `PortfolioContent` (`src/data/content.ts`); `getContent()` selects by active locale. Contact links and GitHub repo data stay language-agnostic.
+- **Switcher:** `src/components/LanguageSwitcher.tsx` in the navbar — button + dropdown (English / Português), `aria-haspopup="menu"`, `menuitemradio` items, Escape/outside-click close, checkmark on active; persists via localStorage; `<html lang>` updates reactively; date ranges format via `toLocaleDateString` in the active locale.
+- **Rollout:** implemented on `main`, then merged into all three style branches with the switcher re-themed per style.
+
 ## Out of scope
 
-Real content entry (user fills placeholders), deployment, extra pages, heavy animation, test infrastructure (no test runner in project; verification = build + lint + visual check).
+Real content entry (user fills placeholders), deployment, extra pages, heavy animation, test infrastructure (no test runner in project; verification = build + lint + visual check), URL-based locales (no router), translating GitHub repo descriptions.

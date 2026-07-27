@@ -1,0 +1,32 @@
+{
+  "nav": {
+    "repos": "Repositórios",
+    "experience": "Experiência",
+    "skills": "Habilidades",
+    "contact": "Contato"
+  },
+  "repos": {
+    "heading": "Repositórios no GitHub",
+    "lastSynced": "Sincronizado em {{date}}",
+    "placeholderNote": "Dados de exemplo — rode `bun run fetch-repos` com GITHUB_USERNAME definido."
+  },
+  "experience": {
+    "heading": "Experiência",
+    "present": "Atual"
+  },
+  "skills": {
+    "heading": "Habilidades",
+    "hard": "Habilidades técnicas",
+    "soft": "Habilidades interpessoais"
+  },
+  "contact": {
+    "heading": "Contato",
+    "intro": "Quer trabalhar junto ou só dizer oi? Entre em contato:"
+  },
+  "footer": {
+    "builtWith": "Feito com React, Vite e Tailwind CSS"
+  },
+  "languageSwitcher": {
+    "label": "Mudar idioma"
+  }
+}

@@ -1,4 +1,5 @@
-import { profile } from '../data/profile'
+import { useTranslation } from 'react-i18next'
+import { getContent } from '../data/content'
 
 function Prompt({ command }: { command: string }) {
   return (
@@ -12,6 +13,10 @@ function Prompt({ command }: { command: string }) {
 }
 
 export function Hero() {
+  // Subscribe to language changes so the content below re-renders.
+  useTranslation()
+  const { profile } = getContent()
+
   return (
     <section id="top" className="mx-auto max-w-3xl px-6 py-16 sm:py-24">
       <div className="space-y-5">

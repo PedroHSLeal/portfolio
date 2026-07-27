@@ -1,13 +1,22 @@
-import { timeline } from '../data/timeline'
+import { useTranslation } from 'react-i18next'
+import { getContent } from '../data/content'
+import { resolveLocale } from '../i18n'
 import { SectionHeading } from './Terminal'
 
-function formatPeriod(start: string, end: string | null): string {
-  const fmt = (ym: string) =>
-    new Date(`${ym}-01T00:00:00`).toLocaleDateString('en', { year: 'numeric', month: 'short' })
-  return `${fmt(start)} — ${end ? fmt(end) : 'Present'}`
-}
-
 export function Timeline() {
+  const { t, i18n } = useTranslation()
+  const { timeline } = getContent()
+  const dateLocale = resolveLocale(i18n.language) === 'pt' ? 'pt-BR' : 'en-US'
+
+  const formatPeriod = (start: string, end: string | null): string => {
+    const fmt = (ym: string) =>
+      new Date(`${ym}-01T00:00:00`).toLocaleDateString(dateLocale, {
+        year: 'numeric',
+        month: 'short',
+      })
+    return `${fmt(start)} — ${end ? fmt(end) : t('experience.present')}`
+  }
+
   return (
     <section id="experience" className="mx-auto max-w-3xl px-6 py-16">
       <SectionHeading command="cat ./experience.log" />

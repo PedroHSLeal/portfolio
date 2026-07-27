@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import { contactLinks } from '../data/contact'
 import type { ContactLink } from '../data/types'
 import { SectionHeading } from './Terminal'
@@ -11,10 +12,12 @@ const commands: Record<ContactLink['kind'], string> = {
 }
 
 export function Contact() {
+  const { t } = useTranslation()
+
   return (
     <section id="contact" className="mx-auto max-w-3xl px-6 py-16">
       <SectionHeading command="cat ./contact.txt" />
-      <p className="mt-2 text-term-muted">Want to work together or just say hi? Reach out:</p>
+      <p className="mt-2 text-term-muted">{t('contact.intro')}</p>
       <ul className="mt-6 list-none space-y-2 p-0">
         {contactLinks.map((link) => (
           <li key={link.href}>
