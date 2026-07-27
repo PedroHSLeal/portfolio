@@ -1,19 +1,67 @@
 @import 'tailwindcss';
 
 /*
- * Neutral base theme.
- * Style branches (style/minimal, style/terminal, style/brutalist) restyle
- * by overriding the tokens below and the component classes — not the data.
+ * Terminal / CLI theme.
+ * Dark-only, phosphor green on near-black, JetBrains Mono everywhere.
+ * Single accent, 1px hairline borders, rectangular corners, no shadows/glows.
  */
 @theme {
-  --font-sans: ui-sans-serif, system-ui, 'Segoe UI', Roboto, sans-serif;
-  --font-mono: ui-monospace, 'Cascadia Code', Consolas, monospace;
+  --font-sans: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas,
+    'Liberation Mono', monospace;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas,
+    'Liberation Mono', monospace;
+
+  --color-term-bg: #0b0f0c; /* page background: near-black, green tint */
+  --color-term-panel: #0f1510; /* terminal-window panels */
+  --color-term-border: #26362b; /* 1px hairlines, box-drawing dividers */
+  --color-term-dim: #52685a; /* decorative glyphs only (tree, dots, ★) */
+  --color-term-muted: #7e9884; /* secondary text — 6.2:1 on bg (WCAG AA) */
+  --color-term-fg: #d8e9dc; /* primary text — ~15:1 on bg */
+  --color-term-accent: #4ade80; /* phosphor green — ~10:1 on bg */
 }
 
-html {
-  scroll-behavior: smooth;
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 body {
   margin: 0;
+  background-color: var(--color-term-bg);
+  color: var(--color-term-fg);
+  font-size: 0.9375rem;
+  line-height: 1.7;
+}
+
+::selection {
+  background-color: var(--color-term-accent);
+  color: var(--color-term-bg);
+}
+
+:focus-visible {
+  outline: 1px solid var(--color-term-accent);
+  outline-offset: 2px;
+}
+
+/* Blinking block cursor — pure CSS, disabled when reduced motion is preferred. */
+@keyframes blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.cursor-blink {
+  animation: blink 1.1s steps(1, end) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor-blink {
+    animation: none;
+  }
 }

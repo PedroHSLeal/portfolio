@@ -1,43 +1,68 @@
 import { reposData } from '../data/repos'
+import { SectionHeading } from './Terminal'
 
 export function Repos() {
   return (
     <section id="repos" className="mx-auto max-w-3xl px-6 py-16">
-      <h2 className="text-2xl font-semibold text-gray-900">GitHub Repos</h2>
-      <p className="mt-1 text-sm text-gray-500">
+      <SectionHeading command="ls ./repos" />
+      <p className="mt-2 text-sm text-term-muted">
         {reposData.fetchedAt
-          ? `Last synced ${new Date(reposData.fetchedAt).toLocaleDateString()}`
-          : 'Placeholder data — run `bun run fetch-repos` with GITHUB_USERNAME set.'}
+          ? `# Last synced ${new Date(reposData.fetchedAt).toLocaleDateString()}`
+          : '# Placeholder data — run `bun run fetch-repos` with GITHUB_USERNAME set.'}
       </p>
       <ul className="mt-8 grid list-none gap-4 p-0 sm:grid-cols-2">
         {reposData.repos.map((repo) => (
-          <li key={repo.name} className="rounded-lg border border-gray-200 p-4">
-            <a
-              href={repo.url}
-              target="_blank"
-              rel="noreferrer"
-              className="font-semibold text-gray-900 no-underline hover:underline"
-            >
-              {repo.name}
-            </a>
-            {repo.description && <p className="mt-2 text-sm text-gray-600">{repo.description}</p>}
-            <div className="mt-3 flex flex-wrap items-center gap-3 text-xs text-gray-500">
-              {repo.language && <span>{repo.language}</span>}
-              <span>★ {repo.stars}</span>
-              <span>⑂ {repo.forks}</span>
+          <li key={repo.name} className="border border-term-border bg-term-panel">
+            <div className="flex items-center gap-2 border-b border-term-border px-3 py-2">
+              <span aria-hidden="true" className="flex gap-1.5">
+                <span className="size-2 rounded-full bg-term-dim" />
+                <span className="size-2 rounded-full bg-term-dim" />
+                <span className="size-2 rounded-full bg-term-dim" />
+              </span>
+              <a
+                href={repo.url}
+                target="_blank"
+                rel="noreferrer"
+                className="ml-1 min-w-0 truncate text-sm font-semibold text-term-fg no-underline hover:text-term-accent"
+              >
+                {repo.name}
+              </a>
             </div>
-            {repo.topics.length > 0 && (
-              <ul className="mt-3 flex list-none flex-wrap gap-2 p-0">
-                {repo.topics.map((topic) => (
-                  <li
-                    key={topic}
-                    className="rounded-full bg-gray-100 px-2 py-0.5 text-xs text-gray-600"
-                  >
-                    {topic}
-                  </li>
-                ))}
-              </ul>
-            )}
+            <div className="px-4 py-3">
+              {repo.description && <p className="text-sm text-term-muted">{repo.description}</p>}
+              <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-term-muted">
+                {repo.language && (
+                  <span className="flex items-center gap-1.5">
+                    <span aria-hidden="true" className="size-2 bg-term-accent" />
+                    {repo.language}
+                  </span>
+                )}
+                <span>
+                  <span aria-hidden="true" className="text-term-dim">
+                    ★{' '}
+                  </span>
+                  {repo.stars}
+                </span>
+                <span>
+                  <span aria-hidden="true" className="text-term-dim">
+                    ⑂{' '}
+                  </span>
+                  {repo.forks}
+                </span>
+              </div>
+              {repo.topics.length > 0 && (
+                <ul className="mt-3 flex list-none flex-wrap gap-2 p-0">
+                  {repo.topics.map((topic) => (
+                    <li
+                      key={topic}
+                      className="border border-term-border px-1.5 py-0.5 text-xs text-term-muted"
+                    >
+                      {topic}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
           </li>
         ))}
       </ul>
