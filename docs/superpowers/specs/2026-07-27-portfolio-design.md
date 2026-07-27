@@ -73,6 +73,15 @@ White base, raw black borders, hard offset shadows, saturated block colors, big 
 - **Switcher:** `src/components/LanguageSwitcher.tsx` in the navbar — button + dropdown (English / Português), `aria-haspopup="menu"`, `menuitemradio` items, Escape/outside-click close, checkmark on active; persists via localStorage; `<html lang>` updates reactively; date ranges format via `toLocaleDateString` in the active locale.
 - **Rollout:** implemented on `main`, then merged into all three style branches with the switcher re-themed per style.
 
+## Decision log
+
+- **2026-07-27 — Terminal/CLI adopted as the official style.** Merged into `main` with `--no-ff`
+  (commit "merge: adopt terminal/cli as the official portfolio style"); all three worktrees removed
+  and `style/terminal` deleted (fully contained in main). Refined Minimal and Neo-Brutalist are
+  archived as source zips (excluding node_modules/dist) and retained as git branches
+  (`style/minimal`, `style/brutalist`). Terminal's `STYLE.md` is now the canonical style doc at
+  the repo root. Components/ideas from the archived styles may be ported later on demand.
+
 ## Out of scope
 
 Real content entry (user fills placeholders), deployment, extra pages, heavy animation, test infrastructure (no test runner in project; verification = build + lint + visual check), URL-based locales (no router), translating GitHub repo descriptions.
