@@ -1,13 +1,20 @@
+import { useTranslation } from 'react-i18next'
 import { reposData } from '../data/repos'
+import { resolveLocale } from '../i18n'
 
 export function Repos() {
+  const { t, i18n } = useTranslation()
+  const dateLocale = resolveLocale(i18n.language) === 'pt' ? 'pt-BR' : 'en-US'
+
   return (
     <section id="repos" className="mx-auto max-w-3xl px-6 py-16">
-      <h2 className="text-2xl font-semibold text-gray-900">GitHub Repos</h2>
+      <h2 className="text-2xl font-semibold text-gray-900">{t('repos.heading')}</h2>
       <p className="mt-1 text-sm text-gray-500">
         {reposData.fetchedAt
-          ? `Last synced ${new Date(reposData.fetchedAt).toLocaleDateString()}`
-          : 'Placeholder data — run `bun run fetch-repos` with GITHUB_USERNAME set.'}
+          ? t('repos.lastSynced', {
+              date: new Date(reposData.fetchedAt).toLocaleDateString(dateLocale),
+            })
+          : t('repos.placeholderNote')}
       </p>
       <ul className="mt-8 grid list-none gap-4 p-0 sm:grid-cols-2">
         {reposData.repos.map((repo) => (

@@ -1,0 +1,32 @@
+{
+  "nav": {
+    "repos": "Repos",
+    "experience": "Experience",
+    "skills": "Skills",
+    "contact": "Contact"
+  },
+  "repos": {
+    "heading": "GitHub Repos",
+    "lastSynced": "Last synced {{date}}",
+    "placeholderNote": "Placeholder data — run `bun run fetch-repos` with GITHUB_USERNAME set."
+  },
+  "experience": {
+    "heading": "Experience",
+    "present": "Present"
+  },
+  "skills": {
+    "heading": "Skills",
+    "hard": "Hard skills",
+    "soft": "Soft skills"
+  },
+  "contact": {
+    "heading": "Contact",
+    "intro": "Want to work together or just say hi? Reach out:"
+  },
+  "footer": {
+    "builtWith": "Built with React, Vite & Tailwind CSS"
+  },
+  "languageSwitcher": {
+    "label": "Change language"
+  }
+}

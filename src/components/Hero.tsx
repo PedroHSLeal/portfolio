@@ -1,6 +1,11 @@
-import { profile } from '../data/profile'
+import { useTranslation } from 'react-i18next'
+import { getContent } from '../data/content'
 
 export function Hero() {
+  // Subscribe to language changes so the content below re-renders.
+  useTranslation()
+  const { profile } = getContent()
+
   return (
     <section id="top" className="mx-auto max-w-3xl px-6 py-20">
       <p className="text-sm font-medium tracking-wide text-gray-500 uppercase">{profile.role}</p>
