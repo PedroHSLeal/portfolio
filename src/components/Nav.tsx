@@ -14,19 +14,28 @@ export function Nav() {
   ]
 
   return (
-    <header className="border-b border-gray-200">
-      <nav className="mx-auto flex max-w-3xl items-center justify-between px-6 py-4">
-        <a href="#top" className="font-semibold text-gray-900 no-underline">
+    <header className="border-b border-term-border">
+      <nav className="mx-auto flex max-w-3xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-6 py-4">
+        <a
+          href="#top"
+          className="font-semibold text-term-fg no-underline hover:text-term-accent"
+        >
+          <span aria-hidden="true" className="select-none text-term-accent">
+            ~${' '}
+          </span>
           {profile.name}
         </a>
-        <div className="flex items-center gap-6">
-          <ul className="flex list-none gap-6 p-0">
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
+          <ul className="flex list-none flex-wrap gap-x-5 gap-y-1 p-0">
             {links.map((link) => (
               <li key={link.href}>
                 <a
                   href={link.href}
-                  className="text-sm text-gray-600 no-underline hover:text-gray-900"
+                  className="text-sm text-term-muted no-underline hover:text-term-accent"
                 >
+                  <span aria-hidden="true" className="select-none">
+                    ›{' '}
+                  </span>
                   {link.label}
                 </a>
               </li>

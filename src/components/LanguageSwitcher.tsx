@@ -35,10 +35,12 @@ export function LanguageSwitcher() {
         aria-expanded={open}
         aria-label={t('languageSwitcher.label')}
         onClick={() => setOpen((value) => !value)}
-        className="flex items-center gap-1 rounded-md border border-gray-200 px-2 py-1 text-sm text-gray-600 hover:text-gray-900"
+        className="flex items-center gap-1.5 border border-term-border bg-term-panel px-2 py-1 text-sm text-term-muted hover:border-term-accent hover:text-term-accent"
       >
-        <span aria-hidden>🌐</span>
-        {current.toUpperCase()}
+        <span aria-hidden className="select-none text-term-accent">
+          ›
+        </span>
+        {current}
         <svg
           aria-hidden
           className={`size-3 transition-transform ${open ? 'rotate-180' : ''}`}
@@ -54,7 +56,7 @@ export function LanguageSwitcher() {
         <ul
           role="menu"
           aria-label={t('languageSwitcher.label')}
-          className="absolute right-0 z-10 mt-2 w-36 list-none rounded-md border border-gray-200 bg-white p-1 shadow-sm"
+          className="absolute right-0 z-10 mt-2 w-36 list-none border border-term-border bg-term-panel p-1"
         >
           {locales.map((locale) => (
             <li key={locale.code} role="none">
@@ -66,10 +68,19 @@ export function LanguageSwitcher() {
                   void i18n.changeLanguage(locale.code)
                   setOpen(false)
                 }}
-                className="flex w-full items-center justify-between rounded px-2 py-1.5 text-left text-sm text-gray-700 hover:bg-gray-100"
+                className="flex w-full items-center justify-between px-2 py-1.5 text-left text-sm text-term-muted hover:bg-term-bg hover:text-term-fg aria-checked:text-term-accent"
               >
-                <span>{locale.label}</span>
-                {current === locale.code && <span aria-hidden>✓</span>}
+                <span>
+                  <span aria-hidden className="select-none text-term-dim">
+                    ›{' '}
+                  </span>
+                  {locale.label}
+                </span>
+                {current === locale.code && (
+                  <span aria-hidden className="text-term-accent">
+                    ✓
+                  </span>
+                )}
               </button>
             </li>
           ))}

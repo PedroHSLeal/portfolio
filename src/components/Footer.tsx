@@ -6,12 +6,12 @@ export function Footer() {
   const { profile } = getContent()
 
   return (
-    <footer className="border-t border-gray-200">
-      <div className="mx-auto flex max-w-3xl items-center justify-between px-6 py-6 text-sm text-gray-500">
+    <footer className="border-t border-term-border">
+      <div className="mx-auto flex max-w-3xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-6 py-6 text-sm text-term-muted">
         <span>
           © {new Date().getFullYear()} {profile.name}
         </span>
-        <span>{t('footer.builtWith')}</span>
+        <span># {t('footer.builtWith')}</span>
       </div>
     </footer>
   )
