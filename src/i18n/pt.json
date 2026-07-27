@@ -5,6 +5,9 @@
     "skills": "Habilidades",
     "contact": "Contato"
   },
+  "hero": {
+    "portraitAlt": "Retrato de Seu Nome"
+  },
   "repos": {
     "heading": "Repositórios no GitHub",
     "lastSynced": "Sincronizado em {{date}}",
