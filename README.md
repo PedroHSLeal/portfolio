@@ -60,13 +60,3 @@ src/
   data/                  # content.{ts,en.ts,pt.ts}, contact.ts, repos.{ts,json}, types.ts
   i18n/                  # i18next setup + en.json/pt.json + type augmentation
 docs/superpowers/specs/  # design spec (incl. style decision log)
-```
-
-## Style archives
-
-This repo previously explored three styles in parallel git worktrees. The Terminal/CLI style was
-adopted as official (see `STYLE.md` and the spec). The other two — Refined Minimal and
-Neo-Brutalist — remain available:
-
-- as git branches: `style/minimal`, `style/brutalist`
-- as source zips (location chosen by the maintainer): `style-minimal.zip`, `style-brutalist.zip`
