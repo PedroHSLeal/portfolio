@@ -27,7 +27,7 @@ export interface SkillGroup {
 export interface ContactLink {
   label: string
   href: string
-  kind: 'email' | 'github' | 'linkedin' | 'website' | 'other'
+  kind: 'email' | 'github' | 'linkedin'
 }
 
 export interface Repo {

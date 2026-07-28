@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build --minify",
+    "build": "tsc -b && vite build --mode production --minify",
     "fetch-repos": "bun scripts/fetch-repos.ts",
     "lint": "oxlint",
     "preview": "vite preview"
