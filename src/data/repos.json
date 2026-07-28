@@ -1,38 +1,38 @@
 {
-  "fetchedAt": null,
+  "fetchedAt": "2026-07-28T02:10:11.403Z",
   "repos": [
     {
-      "name": "example-project",
-      "description": "Placeholder repo — run `bun run fetch-repos` with GITHUB_USERNAME set to pull your real repositories.",
-      "url": "https://github.com/yourusername/example-project",
+      "name": "Lumpy",
+      "description": "simple browser markdown note",
+      "url": "https://github.com/PedroHSLeal/stackeditto",
       "homepage": null,
       "language": "TypeScript",
-      "stars": 12,
-      "forks": 2,
-      "topics": ["typescript", "react"],
-      "updatedAt": "2026-07-01T00:00:00Z"
-    },
-    {
-      "name": "api-service",
-      "description": "Placeholder repo — a small REST API service with tests and CI.",
-      "url": "https://github.com/yourusername/api-service",
-      "homepage": null,
-      "language": "TypeScript",
-      "stars": 8,
-      "forks": 1,
-      "topics": ["node", "rest"],
-      "updatedAt": "2026-06-15T00:00:00Z"
-    },
-    {
-      "name": "dotfiles",
-      "description": "Placeholder repo — personal development environment configuration.",
-      "url": "https://github.com/yourusername/dotfiles",
-      "homepage": null,
-      "language": "Shell",
-      "stars": 3,
+      "stars": 2,
       "forks": 0,
-      "topics": ["tooling"],
-      "updatedAt": "2026-05-20T00:00:00Z"
+      "topics": [],
+      "updatedAt": "2026-01-09T21:14:33Z"
+    },
+    {
+      "name": "apontamento-horarios",
+      "description": "simple CLI time tracking",
+      "url": "https://github.com/PedroHSLeal/apontamento-horarios",
+      "homepage": null,
+      "language": "C#",
+      "stars": 2,
+      "forks": 0,
+      "topics": [],
+      "updatedAt": "2024-09-18T17:30:40Z"
+    },
+    {
+      "name": "pomodoro-opentui",
+      "description": "pomodoro-cli using OpenTUI. Use pomodoro inside your terminal and write quick notes when focusing your tasks",
+      "url": "https://github.com/PedroHSLeal/pomodoro-opentui",
+      "homepage": null,
+      "language": "TypeScript",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "updatedAt": "2026-07-24T18:37:50Z"
     }
   ]
 }

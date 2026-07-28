@@ -3,60 +3,47 @@ import type { PortfolioContent } from './content'
 // TODO: replace with your real info
 export const contentEn: PortfolioContent = {
   profile: {
-    name: 'Your Name',
+    name: 'Pedro Leal',
     role: 'Fullstack Developer',
     tagline: 'I build web apps end to end — from database schemas to the last pixel.',
-    bio: 'Mid-level fullstack developer with a few years of production experience across the stack. I like clean APIs, typed code, and interfaces that respect the user.',
-    location: 'Your City, Country',
+    bio: 'Curious and detail-oriented software developer, focused on efficient problem-solving and attention to detail throughout every stage of development. I have an analytical profile, an ease in learning new technologies, and a strong commitment to delivering well-structured, high-quality solutions.',
+    location: 'Sao Paulo, Brazil',
   },
   timeline: [
     {
-      company: 'Current Company',
-      role: 'Fullstack Developer',
-      start: '2024-03',
-      end: null,
-      summary: 'Building and maintaining customer-facing web applications.',
-      highlights: [
-        'Shipped a self-serve onboarding flow that lifted activation',
-        'Led migration of legacy REST endpoints to a typed API layer',
-      ],
-      tech: ['TypeScript', 'React', 'Node.js', 'PostgreSQL'],
-    },
-    {
-      company: 'Previous Company',
+      company: 'Clearsale',
       role: 'Software Developer',
-      start: '2022-06',
-      end: '2024-02',
-      summary: 'Worked across the stack on a B2B SaaS product.',
+      start: '2021-05',
+      end: '2025-07',
+      summary: 'Worked',
       highlights: [
-        'Built a reporting dashboard used by the majority of paying accounts',
-        'Cut page load times by optimizing queries and bundle size',
+        'In this role, I started working on ClearSale’s international team to create interfaces for US and MX clients',
+        'The technology stack was C# and Angular. After several interface interactions with these clients, we expanded the scope to serve global clients (Brazilian and international) and refactored the project to use C# and Vue on the frontend',
+        'Worked on SAP and PowerBI platform integrations for global client projects, enabling customer access to the company’s data platforms',
+        'Created some systems using Microsoft Azure for report creation to our clients',
       ],
-      tech: ['TypeScript', 'Vue', 'Express', 'MongoDB'],
+      tech: ['TypeScript', 'Vue', 'Angular', 'Micro frontend', 'Docker', '.Net', 'SQL Server', 'Node.js'],
     },
     {
-      company: 'First Company',
+      company: 'FCamara',
       role: 'Junior Developer',
-      start: '2021-01',
-      end: '2022-05',
-      summary: 'First professional role; frontend-heavy with growing backend ownership.',
-      highlights: [
-        'Delivered client features in React and maintained internal tooling',
-        'Wrote first production API endpoints and integration tests',
-      ],
-      tech: ['JavaScript', 'React', 'Node.js'],
+      start: '2019-12',
+      end: '2021-05',
+      summary: 'First professional role; Building systems and interfaces for Unimed Brasil',
+      highlights: [],
+      tech: ['Java', 'Sprint Boot', 'Vue', 'Docker'],
     },
   ],
   skillGroups: [
     {
       label: 'Frontend',
       kind: 'hard',
-      skills: ['TypeScript', 'React', 'Vite', 'Tailwind CSS', 'Accessibility'],
+      skills: ['TypeScript', 'React', 'Angular', 'Vue', 'Vite', 'Tailwind CSS', 'Greensock', 'Accessibility', 'Design'],
     },
     {
       label: 'Backend',
       kind: 'hard',
-      skills: ['Node.js', 'REST APIs', 'PostgreSQL', 'Redis', 'Docker'],
+      skills: ['Java', 'Spring Boot', '.NET', '.NET Core', 'Node.js', 'SQL', 'Docker',],
     },
     {
       label: 'Practices',
@@ -69,7 +56,6 @@ export const contentEn: PortfolioContent = {
       skills: [
         'Clear written communication',
         'Pragmatic problem solving',
-        'Mentoring juniors',
         'Cross-team collaboration',
         'Ownership',
       ],
