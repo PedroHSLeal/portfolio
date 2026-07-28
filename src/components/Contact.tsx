@@ -7,8 +7,6 @@ const commands: Record<ContactLink['kind'], string> = {
   email: 'mail',
   github: 'open',
   linkedin: 'open',
-  website: 'open',
-  other: 'open',
 }
 
 export function Contact() {
