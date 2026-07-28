@@ -1,9 +1,9 @@
 import { useTranslation } from 'react-i18next'
-import { getContent } from '../data/content'
+import { useContent } from '../data/content'
 
 export function Footer() {
   const { t } = useTranslation()
-  const { profile } = getContent()
+  const { profile } = useContent()
 
   return (
     <footer className="border-t border-term-border">

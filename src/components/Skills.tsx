@@ -1,11 +1,8 @@
-import { useTranslation } from 'react-i18next'
-import { getContent } from '../data/content'
+import { useContent } from '../data/content'
 import { SectionHeading } from './Terminal'
 
 export function Skills() {
-  // Subscribe to language changes so the content below re-renders.
-  useTranslation()
-  const { skillGroups } = getContent()
+  const { skillGroups } = useContent()
 
   return (
     <section id="skills" className="mx-auto max-w-3xl px-6 py-16">

@@ -1,10 +1,10 @@
 import { useTranslation } from 'react-i18next'
-import { getContent } from '../data/content'
+import { useContent } from '../data/content'
 import { LanguageSwitcher } from './LanguageSwitcher'
 
 export function Nav() {
   const { t } = useTranslation()
-  const { profile } = getContent()
+  const { profile } = useContent()
 
   const links = [
     { label: t('nav.repos'), href: '#repos' },

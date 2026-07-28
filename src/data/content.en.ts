@@ -20,7 +20,7 @@ export const contentEn: PortfolioContent = {
         'In this role, I started working on ClearSale’s international team to create interfaces for US and MX clients',
         'The technology stack was C# and Angular. After several interface interactions with these clients, we expanded the scope to serve global clients (Brazilian and international) and refactored the project to use C# and Vue on the frontend',
         'Worked on SAP and PowerBI platform integrations for global client projects, enabling customer access to the company’s data platforms',
-        'Created some systems using Microsoft Azure for report creation to our clients',
+        // 'Created some systems using Microsoft Azure for report creation to our clients',
       ],
       tech: ['TypeScript', 'Vue', 'Angular', 'Micro frontend', 'Docker', '.Net', 'SQL Server', 'Node.js'],
     },

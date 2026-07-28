@@ -1,11 +1,11 @@
 import { useTranslation } from 'react-i18next'
-import { getContent } from '../data/content'
+import { useContent } from '../data/content'
 import { resolveLocale } from '../i18n'
 import { SectionHeading } from './Terminal'
 
 export function Timeline() {
   const { t, i18n } = useTranslation()
-  const { timeline } = getContent()
+  const { timeline } = useContent()
   const dateLocale = resolveLocale(i18n.language) === 'pt' ? 'pt-BR' : 'en-US'
 
   const formatPeriod = (start: string, end: string | null): string => {

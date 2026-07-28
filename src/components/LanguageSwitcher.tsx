@@ -1,11 +1,27 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import i18n, { locales, resolveLocale } from '../i18n'
+import { locales, resolveLocale } from '../i18n'
 
 export function LanguageSwitcher() {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const [open, setOpen] = useState(false)
+  const [alignLeft, setAlignLeft] = useState(false)
   const rootRef = useRef<HTMLDivElement>(null)
+  const menuRef = useRef<HTMLUListElement>(null)
+
+  // Keep the open menu inside the viewport: it hangs leftward from the
+  // button (right-0), so flip alignment if that would clip the left edge.
+  // Runs before paint so the flip is never visible.
+  useLayoutEffect(() => {
+    if (!open) return
+    const root = rootRef.current
+    const menu = menuRef.current
+    if (!root || !menu) return
+    const gutterPx = 8
+    const wouldClipLeft =
+      root.getBoundingClientRect().right - menu.offsetWidth < gutterPx
+    setAlignLeft(wouldClipLeft)
+  }, [open])
 
   useEffect(() => {
     if (!open) return
@@ -54,9 +70,10 @@ export function LanguageSwitcher() {
       </button>
       {open && (
         <ul
+          ref={menuRef}
           role="menu"
           aria-label={t('languageSwitcher.label')}
-          className="absolute right-0 z-10 mt-2 w-36 list-none border border-term-border bg-term-panel p-1"
+          className={`absolute z-10 mt-2 w-36 max-w-[calc(100vw_-_1rem)] list-none border border-term-border bg-term-panel p-1 ${alignLeft ? 'left-0' : 'right-0'}`}
         >
           {locales.map((locale) => (
             <li key={locale.code} role="none">
